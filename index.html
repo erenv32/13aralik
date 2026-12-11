@@ -1120,8 +1120,9 @@ return { stop: function () { running = false; }, hit: hitTest };
   var music = { on: false, started: false, audio: null };
 
   function fadeAudio(a, to, ms) {
-    var from = a.volume, t0 = performance.now();
+    var from = a.volume, t0 = performance.now(), id = (a._fid = (a._fid || 0) + 1);
     (function step(now) {
+      if (a._fid !== id) return; // yeni bir geçiş başladıysa bunu bırak
       var k = Math.min(1, (now - t0) / ms);
       a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
       if (k < 1) requestAnimationFrame(step); else if (to === 0) a.pause();
@@ -1216,16 +1217,35 @@ return { stop: function () { running = false; }, hit: hitTest };
     moreSnow(90);
     stopMic();
   }
+  // Mikrofon açıkken telefon kulaklığı "görüşme" moduna geçiriyor, müzik boğuk geliyor.
+  // Bu yüzden dinlerken müziği kısıp, mikrofon kapanınca yeniden başlatıyoruz.
+  var ducked = false;
+  function duckMusic() {
+    if (music.audio && music.on) { ducked = true; fadeAudio(music.audio, 0, 250); }
+  }
+  function unduckMusic() {
+    if (!ducked) return; ducked = false;
+    setTimeout(function () {
+      if (!music.audio || !music.on) return;
+      try { music.audio.pause(); } catch (e) {}
+      music.audio.volume = 0;
+      var p = music.audio.play();
+      if (p && p.catch) p.catch(function () {});
+      fadeAudio(music.audio, MUSIC_VOLUME, 1500);
+    }, 600);
+  }
   function stopMic() {
     if (!mic) return;
     try { mic.stream.getTracks().forEach(function (t) { t.stop(); }); mic.ctx.close(); } catch (e) {}
     mic = null;
+    unduckMusic();
   }
   $("flameHit").addEventListener("click", blowOut);
   $("micBtn").addEventListener("click", function () {
     var btn = this;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { btn.textContent = "mikrofon yok, aleve dokun 🙂"; return; }
     btn.textContent = "dinliyorum… üfle 🌬️";
+    duckMusic();
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } })
       .then(function (stream) {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -1245,7 +1265,7 @@ return { stop: function () { running = false; }, hit: hitTest };
           requestAnimationFrame(listen);
         })();
       })
-      .catch(function () { btn.textContent = "izin yok, aleve dokunabilirsin 🙂"; });
+      .catch(function () { unduckMusic(); btn.textContent = "izin yok, aleve dokunabilirsin 🙂"; });
   });
 
 
