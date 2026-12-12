@@ -298,7 +298,7 @@
   .pos #pass{caret-color:transparent;background:#fff;color:#1d2433;font-weight:600;letter-spacing:.15em}
   /* Kardan isim */
   .sname-wrap{margin-top:-28px}
-  #snowName{display:block;width:100%;height:210px;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+  #snowName{display:block;width:100%;height:240px;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 70%,transparent 100%);touch-action:pan-y;-webkit-tap-highlight-color:transparent}
   /* Mektup yazılırken */
   .letter .tw{opacity:0;transition:opacity .35s ease}
   .letter .tw.on{opacity:1}
@@ -350,6 +350,29 @@
   .stk:nth-child(3){animation-delay:-2s}
   @keyframes stsw{from{transform:rotate(calc(var(--r) - 3deg))}to{transform:rotate(calc(var(--r) + 3deg))}}
   .stk svg{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+  /* Ağacın yanındaki ikimiz */
+  .tree-stage{position:relative;width:250px;max-width:80vw;margin:0 auto}
+  .tree-stage #tree{width:100%;max-width:none}
+  .tfig{position:absolute;bottom:2%;opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.3,1.4,.5,1)}
+  .tfig svg{display:block;width:clamp(34px,11vw,46px);height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+  .tfig-l{left:-6%;transform:translateX(-30px)}
+  .tfig-r{right:-6%;transform:translateX(30px)}
+  .tfig.in{opacity:1;transform:none}
+  .tfig-l.in .reach{animation:reach 2.4s ease-in-out infinite alternate;transform-origin:28px 49px}
+  @keyframes reach{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+  .theart{position:absolute;left:50%;bottom:-2px;color:#ff6b81;font-size:16px;transform:translateX(-50%) scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);text-shadow:0 0 8px rgba(255,107,129,.6)}
+  .theart.in{transform:translateX(-50%) scale(1)}
+  /* Bankta oturan ikimiz */
+  .bench-wrap{margin:34px auto 0;max-width:420px}
+  .bench-scene{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 14%,#000 86%,transparent 100%)}
+  .bench-scene .lampglow{animation:lamp 3.5s ease-in-out infinite alternate}
+  @keyframes lamp{from{opacity:.8}to{opacity:1}}
+  .bench-scene .bheart{transform-box:fill-box;transform-origin:50% 100%;animation:bheart 2.6s ease-in-out infinite}
+  @keyframes bheart{0%,100%{transform:translateY(0) scale(1);opacity:.9}50%{transform:translateY(-6px) scale(1.12);opacity:1}}
+  .bench-scene .bsnow circle{animation:bsn 6s linear infinite}
+  .bench-scene .bsnow circle:nth-child(2n){animation-duration:8s;animation-delay:-3s}
+  .bench-scene .bsnow circle:nth-child(3n){animation-duration:7s;animation-delay:-5s}
+  @keyframes bsn{from{transform:translateY(-30px);opacity:0}15%{opacity:1}to{transform:translateY(130px);opacity:0}}
 </style>
 </head>
 <body>
@@ -400,7 +423,7 @@
 <canvas id="snow"></canvas>
 <div class="lights" aria-hidden="true" id="lights"></div>
 
-<!-- 1) Geri sayım: Tiflis saatiyle 13 Aralık 00:00'a kadar -->
+<!-- 1) Geri sayım: telefonun saatiyle 13 Aralık 00:00'a kadar -->
 <div class="screen countdown hidden" id="countdown">
   <h1>Bir şey hazırladım 🎁</h1>
   <div class="timer">
@@ -487,6 +510,7 @@
 
   <section class="tree-wrap">
     <h3>AĞACIMIZ</h3>
+    <div class="tree-stage">
     <svg id="tree" viewBox="0 0 260 330" aria-label="Yılbaşı ağacı">
       <defs>
         <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a57"/><stop offset="1" stop-color="#145a36"/></linearGradient>
@@ -510,6 +534,37 @@
       </g>
       <polygon class="star" id="star" points="130,14 135.3,27.7 150,28.4 138.6,37.6 142.3,51.8 130,43.8 117.7,51.8 121.4,37.6 110,28.4 124.7,27.7" fill="#7c7258"/>
     </svg>
+      <div class="tfig tfig-l" id="tfigL"><svg class="fig-l" viewBox="0 0 46 92" width="46" height="92" aria-hidden="true">
+  <rect x="13" y="74" width="5" height="14" rx="2" fill="#262a35"/><rect x="21" y="74" width="5" height="14" rx="2" fill="#262a35"/>
+  <ellipse cx="15.5" cy="89" rx="4" ry="2.4" fill="#1a1c22"/><ellipse cx="23.5" cy="89" rx="4" ry="2.4" fill="#1a1c22"/>
+  <path d="M6 32 Q4 18 19 16 Q34 18 32 32 Q35 44 32 54 Q29 47 29 38 L10 38 Q9 48 6 55 Q3 44 6 32 Z" fill="#2a1a14"/>
+  <path d="M8 48 Q19 42 30 48 L32 77 Q19 80 6 77 Z" fill="#30343f"/>
+  <path d="M9 50 Q5 60 7 67" stroke="#30343f" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="7" cy="68" r="2.4" fill="#f2c9a8"/>
+  <g class="reach"><path d="M28 49 Q35 38 39 25" stroke="#30343f" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="39.5" cy="23.5" r="2.6" fill="#f2c9a8"/>
+  <line x1="39.5" y1="24" x2="39.5" y2="29" stroke="#d8c9a0" stroke-width=".8"/><circle cx="39.5" cy="33" r="4.2" fill="#d9485b"/><circle cx="38" cy="31.6" r="1.2" fill="#ffd0d6"/></g>
+  <circle cx="19" cy="31" r="10" fill="#f2c9a8"/>
+  <path d="M9 29 Q11 19 20 19 Q29 20 29 28 Q24 23 18 24 Q13 25 9 29 Z" fill="#2a1a14"/>
+  <circle cx="17.5" cy="32" r="1.1" fill="#2a1f1a"/><circle cx="24" cy="32" r="1.1" fill="#2a1f1a"/>
+  <path d="M18.5 36 Q21 38 23.5 36" stroke="#b5625a" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <circle cx="15" cy="35" r="1.6" fill="#f4a3a3" opacity=".6"/><circle cx="26" cy="35" r="1.6" fill="#f4a3a3" opacity=".6"/>
+  <path d="M10 44 Q19 49 29 44 L29 49 Q19 54 10 49 Z" fill="#7a1f2b"/><path d="M12 48 L10 60 L15 60 L16 49 Z" fill="#6c1a25"/>
+</svg></div>
+      <div class="tfig tfig-r" id="tfigR"><svg class="fig-r" viewBox="0 0 44 92" width="44" height="92" aria-hidden="true">
+  <rect x="14" y="72" width="6" height="16" rx="2" fill="#2f3d5c"/><rect x="23" y="72" width="6" height="16" rx="2" fill="#2f3d5c"/>
+  <ellipse cx="16.5" cy="89" rx="4.5" ry="2.4" fill="#e9edf3"/><ellipse cx="26" cy="89" rx="4.5" ry="2.4" fill="#e9edf3"/>
+  <path d="M8 42 Q21 36 34 42 L35 75 Q21 78 7 75 Z" fill="#1c1f26"/>
+  <path d="M15 39 Q21 44 27 39" stroke="#2c303a" stroke-width="3" fill="none"/>
+  <circle cx="21" cy="26" r="10.5" fill="#f0c7a4"/>
+  <path d="M10.5 25 Q10 13 21 13 Q32 13 32 24 Q28 18 21 19 Q15 19 10.5 25 Z" fill="#231711"/>
+  <circle cx="17" cy="27" r="1.1" fill="#2a1f1a"/><circle cx="23.5" cy="27" r="1.1" fill="#2a1f1a"/>
+  <path d="M18 31 Q20.5 33 23 31" stroke="#a8594f" stroke-width="1" fill="none" stroke-linecap="round"/>
+  <path d="M10 46 Q9 52 13 56 M32 46 Q33 52 29 56" stroke="#1c1f26" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <rect x="12" y="49" width="18" height="14" rx="2" fill="#4c6fd6"/><rect x="19.8" y="49" width="2.6" height="14" fill="#e9b949"/><rect x="12" y="54.5" width="18" height="2.6" fill="#e9b949"/>
+  <path d="M21 49 q-6 -6 -8 -1 q2 3 8 1 q6 2 8 -1 q-2 -5 -8 1" fill="#e9b949"/>
+  <circle cx="13" cy="57" r="2.5" fill="#f0c7a4"/><circle cx="29" cy="57" r="2.5" fill="#f0c7a4"/>
+</svg></div>
+      <span class="theart" id="theart">♥</span>
+    </div>
     <p class="tree-txt" id="treeTxt">Dokunarak süs tak 🎄</p>
     <p class="tree-sub" id="treeSub">0 / 12</p>
   </section>
@@ -617,6 +672,69 @@ Yeni yaşın sana dilediğin her şeyi getirsin. Ben buradayım.</div>
     <div class="sign">— Eren</div>
     <!-- ↑↑↑ KENDİ MESAJINI BURAYA YAZ ↑↑↑ -->
     </div>
+  </section>
+
+  <section class="bench-wrap" aria-hidden="true">
+    <svg class="bench-scene" viewBox="0 0 320 190">
+      <defs>
+        <radialGradient id="lampG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a0" stop-opacity=".75"/><stop offset=".4" stop-color="#ffcf7a" stop-opacity=".25"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffdc96" stop-opacity=".28"/><stop offset="1" stop-color="#ffdc96" stop-opacity="0"/></linearGradient>
+      </defs>
+      <polygon points="255,46 270,46 312,160 214,160" fill="url(#coneG)"/>
+      <circle class="lampglow" cx="262" cy="44" r="46" fill="url(#lampG)"/>
+      <linearGradient id="groundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef4fc"/><stop offset=".55" stop-color="#dfe8f5" stop-opacity=".85"/><stop offset="1" stop-color="#dfe8f5" stop-opacity="0"/></linearGradient>
+      <path d="M0 158 Q90 144 170 150 Q250 156 320 148 L320 190 L0 190 Z" fill="url(#groundG)"/>
+      <path d="M0 166 Q120 156 320 162" stroke="#cfdbee" stroke-width="2" fill="none"/>
+      <rect x="259.5" y="48" width="5" height="108" rx="2" fill="#2a2f3d"/><rect x="254" y="152" width="16" height="6" rx="2" fill="#2a2f3d"/>
+      <path d="M251 34 h22 l-4 14 h-14 z" fill="#2a2f3d"/><rect x="255" y="38" width="14" height="9" fill="#ffe7a8"/><path d="M249 34 h26 l-13 -8 z" fill="#2a2f3d"/>
+      <path d="M249 33 q13 -10 26 0" stroke="#f4f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- bank -->
+      <rect x="66" y="86" width="158" height="6" rx="2" fill="#6b4a2f"/><rect x="66" y="96" width="158" height="6" rx="2" fill="#6b4a2f"/>
+      <path d="M66 86 q20 -5 40 -1 q25 -4 50 0 q30 -5 68 0" stroke="#f4f8ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="72" y="86" width="5" height="64" fill="#4a3220"/><rect x="213" y="86" width="5" height="64" fill="#4a3220"/>
+      <rect x="62" y="112" width="166" height="8" rx="2" fill="#7a5536"/>
+      <!-- kedi bankın ucunda -->
+      <g class="bcat">
+        <path d="M200 111 C190 112 186 104 192 99" stroke="#12141c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="204" cy="103" rx="9" ry="10" fill="#12141c"/><circle cx="206" cy="90" r="7.5" fill="#12141c"/>
+        <polygon points="199.5,86 200.5,78 205,83" fill="#12141c"/><polygon points="207,83 212,77 213,86" fill="#12141c"/>
+        <ellipse cx="203.5" cy="90" rx="1.3" ry="1.7" fill="#d6e86a"/><ellipse cx="209" cy="90" rx="1.3" ry="1.7" fill="#d6e86a"/>
+      </g>
+      <!-- Elif (başı Eren'in omzunda) -->
+      <g>
+        <rect x="118" y="118" width="6" height="26" rx="2.5" fill="#262a35"/><rect x="127" y="118" width="6" height="26" rx="2.5" fill="#262a35"/>
+        <ellipse cx="120" cy="146" rx="5" ry="3" fill="#1a1c22"/><ellipse cx="130" cy="146" rx="5" ry="3" fill="#1a1c22"/>
+        <path d="M112 112 h28 v8 h-28 z" fill="#30343f"/>
+        <g transform="rotate(14 128 80)">
+          <path d="M116 70 Q114 56 128 54 Q142 56 140 70 Q143 82 140 92 Q137 85 137 76 L119 76 Q118 86 115 93 Q112 82 116 70 Z" fill="#2a1a14"/>
+          <path d="M114 88 Q127 82 140 88 L142 114 Q127 117 112 114 Z" fill="#30343f"/>
+          <circle cx="128" cy="69" r="9.5" fill="#f2c9a8"/>
+          <path d="M118.5 67 Q120 57 129 57 Q138 58 138 66 Q133 61 127 62 Q122 63 118.5 67 Z" fill="#2a1a14"/>
+          <path d="M123.5 70 q1.5 1.2 3 0 M130 70 q1.5 1.2 3 0" stroke="#2a1f1a" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <path d="M126 74 Q128.5 75.8 131 74" stroke="#b5625a" stroke-width="1" fill="none" stroke-linecap="round"/>
+          <circle cx="122.5" cy="73" r="1.6" fill="#f4a3a3" opacity=".6"/><circle cx="134" cy="73" r="1.6" fill="#f4a3a3" opacity=".6"/>
+          <path d="M118 82 Q128 87 138 82 L138 87 Q128 92 118 87 Z" fill="#7a1f2b"/><path d="M120 86 L118 98 L123 98 L124 87 Z" fill="#6c1a25"/>
+        </g>
+      </g>
+      <!-- Eren -->
+      <g>
+        <rect x="150" y="118" width="7" height="27" rx="2.5" fill="#2f3d5c"/><rect x="160" y="118" width="7" height="27" rx="2.5" fill="#2f3d5c"/>
+        <ellipse cx="153" cy="147" rx="5.5" ry="3" fill="#e9edf3"/><ellipse cx="164" cy="147" rx="5.5" ry="3" fill="#e9edf3"/>
+        <path d="M143 80 Q157 74 171 80 L172 114 Q157 117 142 114 Z" fill="#1c1f26"/>
+        <path d="M150 77 Q157 82 164 77" stroke="#2c303a" stroke-width="3" fill="none"/>
+        <circle cx="157" cy="63" r="10.5" fill="#f0c7a4"/>
+        <path d="M146.5 62 Q146 50 157 50 Q168 50 168 61 Q164 55 157 56 Q151 56 146.5 62 Z" fill="#231711"/>
+        <path d="M151.5 64 q1.5 1.2 3 0 M158.5 64 q1.5 1.2 3 0" stroke="#2a1f1a" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M154.5 68 Q157 70 159.5 68" stroke="#a8594f" stroke-width="1" fill="none" stroke-linecap="round"/>
+        <path d="M145 86 Q139 98 141 108" stroke="#1c1f26" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+      </g>
+      <!-- oturdukları için dizler öne doğru -->
+      <rect x="112" y="108" width="25" height="12" rx="6" fill="#262a35"/>
+      <rect x="146" y="108" width="26" height="12" rx="6" fill="#2f3d5c"/>
+      <circle cx="140" cy="109" r="3" fill="#f0c7a4"/>
+      <g class="bheart"><path d="M142 40 c-3 -5 -10 -3 -9 3 c1 4 9 8 9 8 c0 0 8 -4 9 -8 c1 -6 -6 -8 -9 -3 z" fill="#ff6b81"/></g>
+      <g class="bsnow" fill="#fff"><circle cx="30" cy="20" r="1.6"/><circle cx="80" cy="50" r="1.2"/><circle cx="190" cy="30" r="1.5"/><circle cx="300" cy="90" r="1.3"/><circle cx="40" cy="110" r="1.4"/><circle cx="230" cy="70" r="1.1"/><circle cx="110" cy="25" r="1.2"/></g>
+    </svg>
   </section>
 
   <div class="stockings" aria-hidden="true">
@@ -1100,7 +1218,8 @@ return { stop: function () { running = false; }, hit: hitTest };
 (function () {
   // ---- Ayarlar ----
   // Tiflis (UTC+4) saatiyle 13 Aralık 2026 00:00
-  var UNLOCK_AT = Date.parse("2026-12-13T00:00:00+04:00");
+  // Telefonun kendi saatine göre 13 Aralık 00:00 (Türkiye'deyse Türkiye, Tiflis'teyse Tiflis gece yarısı)
+  var UNLOCK_AT = new Date(2026, 11, 13, 0, 0, 0).getTime();
   var PASSWORD = "205";
   // Test için adresin sonuna ?test ekle: kilidi atlar
   var TEST = /[?&]test\b/.test(location.search);
@@ -1508,6 +1627,9 @@ return { stop: function () { running = false; }, hit: hitTest };
     else if (placed === SPOTS.length) {
       tree.classList.add("starred");
       setTimeout(function () { tree.classList.add("gifted"); }, 700);
+      setTimeout(function () { $("tfigL").classList.add("in"); }, 1300);
+      setTimeout(function () { $("tfigR").classList.add("in"); }, 1650);
+      setTimeout(function () { $("theart").classList.add("in"); }, 2600);
       $("treeTxt").textContent = "Gerçeğini birlikte süsleriz 🎄";
       $("treeSub").textContent = "";
       var r = $("star").getBoundingClientRect();
@@ -1886,67 +2008,115 @@ return { stop: function () { running = false; }, hit: hitTest };
     requestAnimationFrame(loop);
   })();
 
-  // ================= Kardan yazılan isim =================
+  // ================= Kardan kalp =================
   (function () {
-    var cv = $("snowName"), cx = cv.getContext("2d"), W = 0, H = 0, P = [], mode = "fall", formed = false, ptr = null, dot = null;
-    function makeDot() {
-      var c = document.createElement("canvas"); c.width = c.height = 16;
-      var g = c.getContext("2d"), r = g.createRadialGradient(8, 8, 0, 8, 8, 8);
-      r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.35, "rgba(235,244,255,0.85)"); r.addColorStop(1, "rgba(200,220,255,0)");
-      g.fillStyle = r; g.fillRect(0, 0, 16, 16); return c;
+    var cv = $("snowName"), cx = cv.getContext("2d"), W = 0, H = 0, P = [], mode = "fall", ptr = null;
+    var SPR = {}, HC = { x: 0, y: 0, s: 1 }, startT = 0;
+    // yumuşak nokta / yıldız sprite'ları
+    function dotSprite(r, g, b) {
+      var c = document.createElement("canvas"); c.width = c.height = 32;
+      var x = c.getContext("2d"), gr = x.createRadialGradient(16, 16, 0, 16, 16, 16);
+      gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.22, "rgba(" + r + "," + g + "," + b + ",0.95)");
+      gr.addColorStop(0.55, "rgba(" + r + "," + g + "," + b + ",0.25)"); gr.addColorStop(1, "rgba(" + r + "," + g + "," + b + ",0)");
+      x.fillStyle = gr; x.fillRect(0, 0, 32, 32); return c;
     }
+    function starSprite() {
+      var c = document.createElement("canvas"); c.width = c.height = 48;
+      var x = c.getContext("2d"); x.translate(24, 24);
+      var gr = x.createRadialGradient(0, 0, 0, 0, 0, 10); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(1, "rgba(200,225,255,0)");
+      x.fillStyle = gr; x.beginPath(); x.arc(0, 0, 10, 0, 6.283); x.fill();
+      x.strokeStyle = "rgba(255,255,255,0.9)"; x.lineCap = "round";
+      for (var k = 0; k < 4; k++) { x.rotate(Math.PI / 4); x.lineWidth = k % 2 ? 1 : 1.6; x.beginPath(); x.moveTo(-(k % 2 ? 9 : 22), 0); x.lineTo(k % 2 ? 9 : 22, 0); x.stroke(); }
+      return c;
+    }
+    SPR.ice = dotSprite(205, 226, 255); SPR.white = dotSprite(255, 255, 255); SPR.pink = dotSprite(255, 196, 214); SPR.star = starSprite();
+
+    function hx(t) { return 16 * Math.pow(Math.sin(t), 3); }
+    function hy(t) { return -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)); }
     function targets() {
-      var off = document.createElement("canvas"); off.width = W; off.height = H;
-      var o = off.getContext("2d"), sc = Math.min(H * 0.88, W * 0.8) / 34, cxh = W / 2, cyh = H / 2 - sc;
-      // kalp eğrisi
-      function hx(t) { return cxh + 16 * Math.pow(Math.sin(t), 3) * sc; }
-      function hy(t) { return cyh - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * sc; }
-      o.fillStyle = "#fff"; o.beginPath();
-      for (var k = 0; k <= 200; k++) { var tt = k / 200 * Math.PI * 2; if (k) o.lineTo(hx(tt), hy(tt)); else o.moveTo(hx(tt), hy(tt)); }
-      o.fill();
-      var d = o.getImageData(0, 0, W, H).data, pts = [], step = 5;
-      for (var y = 0; y < H; y += step) for (var x = 0; x < W; x += step) if (d[(y * W + x) * 4 + 3] > 140) pts.push({ x: x + (Math.random() - 0.5) * 3, y: y + (Math.random() - 0.5) * 3 });
-      for (var k2 = 0; k2 < 420; k2++) { var t2 = k2 / 420 * Math.PI * 2; pts.push({ x: hx(t2) + (Math.random() - 0.5) * 2, y: hy(t2) + (Math.random() - 0.5) * 2 }); }
-      for (var i = pts.length - 1; i > 0; i--) { var j = (Math.random() * (i + 1)) | 0, t = pts[i]; pts[i] = pts[j]; pts[j] = t; }
-      return pts.slice(0, 1500);
+      var sc = Math.min(H * 0.86, W * 0.78) / 33; HC = { x: W / 2, y: H / 2 + sc * 0.6, s: sc };
+      var pts = [];
+      // dış çizgi: net ve parlak
+      for (var i = 0; i < 380; i++) {
+        var t = Math.random() * Math.PI * 2;
+        pts.push({ x: HC.x + hx(t) * sc + (Math.random() - 0.5) * 1.4, y: HC.y + hy(t) * sc + (Math.random() - 0.5) * 1.4, ring: 0 });
+      }
+      // kenar bandı: kenara yakın daha yoğun kar
+      for (var m = 0; m < 380; m++) {
+        var t2 = Math.random() * Math.PI * 2, k2 = 0.8 + Math.random() * 0.17;
+        pts.push({ x: HC.x + hx(t2) * sc * k2 + (Math.random() - 0.5) * 3, y: HC.y + hy(t2) * sc * k2 + (Math.random() - 0.5) * 3, ring: 1 });
+      }
+      // iç kısım: kalbin içine eşit dağılmış kar
+      var path = new Path2D();
+      for (var q = 0; q <= 120; q++) { var tq = q / 120 * Math.PI * 2, px = HC.x + hx(tq) * sc * 0.95, py = HC.y + hy(tq) * sc * 0.95; if (q) path.lineTo(px, py); else path.moveTo(px, py); }
+      var tries = 0, inner = 0;
+      while (inner < 560 && tries < 20000) {
+        tries++;
+        var rx = HC.x + (Math.random() - 0.5) * 34 * sc, ry = HC.y + (Math.random() * 30 - 17) * sc;
+        if (cx.isPointInPath(path, rx * (cx.getTransform ? cx.getTransform().a : 1), ry * (cx.getTransform ? cx.getTransform().d : 1))) { pts.push({ x: rx, y: ry, ring: Math.random() < 0.5 ? 4 : 7 }); inner++; }
+      }
+      return pts;
     }
     function setup() {
       var w = cv.offsetWidth; if (!w || w === W) return;
-      W = w; H = cv.offsetHeight; var dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = w; H = cv.offsetHeight; var dpr = Math.min(2.5, window.devicePixelRatio || 1);
       cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!dot) dot = makeDot();
       var T = targets(), old = P; P = [];
-      for (var i = 0; i < T.length + 40; i++) {
-        var o = old[i];
+      for (var i = 0; i < T.length + 50; i++) {
+        var o = old[i], t = T[i] || null, ring = t ? t.ring : 10;
+        var spr = ring === 0 ? (Math.random() < 0.5 ? SPR.white : SPR.ice) : (Math.random() < 0.12 ? SPR.pink : SPR.ice);
+        var size = ring === 0 ? 1.1 + Math.random() * 0.9 : 0.9 + Math.random() * 1.5;
+        var alpha = ring === 0 ? 0.95 : ring === 1 ? 0.75 : ring === 4 ? 0.55 : ring === 7 ? 0.4 : 0.6;
+        if (Math.random() < 0.04) { size *= 1.8; alpha = Math.min(1, alpha + 0.3); }
         P.push({ x: o ? o.x : Math.random() * W, y: o ? o.y : -6 - Math.random() * H * 1.6, vx: 0, vy: 0, hold: 0,
-          s: 2 + Math.random() * 2.6, fall: 0.25 + Math.random() * 0.6, ph: Math.random() * 6.28,
-          t: T[i] || null, delay: Math.random() * 1400 });
+          s: size, a: alpha, spr: spr, fall: 0.25 + Math.random() * 0.6, ph: Math.random() * 6.28, t: t,
+          delay: (t ? (8 - Math.min(8, t.ring)) * 110 : 0) + Math.random() * 900 });
       }
+      // parıltılar: dış halkada yıldızlar
+      for (var s = 0; s < 12; s++) { var tt = Math.random() * Math.PI * 2; P.push({ star: true, t: { x: HC.x + hx(tt) * HC.s, y: HC.y + hy(tt) * HC.s }, ph: Math.random() * 6.28, sp: 0.6 + Math.random() * 0.8 }); }
     }
-    var startT = 0;
-    function form() { if (mode === "form") return; mode = "form"; startT = performance.now(); setTimeout(function () { formed = true; }, 2600); }
+    function form() { if (mode === "form") return; mode = "form"; startT = performance.now(); }
     function burst(x, y) {
       P.forEach(function (p) {
+        if (p.star) return;
         var dx = p.x - x, dy = p.y - y, d = Math.sqrt(dx * dx + dy * dy) + 1;
         var f = 8 * Math.max(0, 1 - d / 200); p.hold = performance.now() + 380 + Math.random() * 250;
         p.vx += dx / d * f * (0.6 + Math.random()); p.vy += dy / d * f * (0.6 + Math.random()) - 1;
       });
+      startT = performance.now() - 2200; // yeniden toplanınca parıltı tekrar yükselsin
+    }
+    function beat(now) { // iki vuruşlu kalp atışı, ~1.5 sn'de bir
+      var ph = (now % 1500) / 1500, b = 0;
+      b += Math.exp(-Math.pow((ph - 0.06) / 0.045, 2)); b += 0.6 * Math.exp(-Math.pow((ph - 0.24) / 0.05, 2));
+      return 1 + 0.035 * b;
     }
     function loop(now) {
       requestAnimationFrame(loop);
       if (!W) return;
       var r = cv.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       cx.clearRect(0, 0, W, H);
-      var el = now - startT;
+      var el = now - startT, glowA = mode === "form" ? Math.min(1, Math.max(0, (el - 1600) / 1800)) : 0, bt = beat(now);
+      // kalbin arkasındaki yumuşak ışık
+      if (glowA > 0) {
+        var R = HC.s * 19 * bt, g = cx.createRadialGradient(HC.x, HC.y - HC.s * 2, 0, HC.x, HC.y - HC.s * 2, R);
+        g.addColorStop(0, "rgba(255,190,215," + (0.22 * glowA) + ")"); g.addColorStop(0.45, "rgba(150,185,255," + (0.14 * glowA) + ")"); g.addColorStop(1, "rgba(120,160,255,0)");
+        cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      }
       for (var i = 0; i < P.length; i++) {
         var p = P[i];
+        if (p.star) {
+          if (glowA <= 0) continue;
+          var tw = Math.max(0, Math.sin(now / 1000 * p.sp * 2 + p.ph)); tw = tw * tw * tw;
+          var sx = HC.x + (p.t.x - HC.x) * bt, sy = HC.y + (p.t.y - HC.y) * bt, ss = 7 + 9 * tw;
+          cx.globalAlpha = tw * glowA; cx.drawImage(SPR.star, sx - ss, sy - ss, ss * 2, ss * 2);
+          continue;
+        }
         if (p.hold > now) { p.vx *= 0.94; p.vy = p.vy * 0.94 + 0.04; }
         else if (mode === "form" && p.t && el > p.delay) {
-          p.vx += (p.t.x - p.x) * 0.018; p.vy += (p.t.y - p.y) * 0.018;
-          p.vx *= 0.86; p.vy *= 0.86;
+          var tx = HC.x + (p.t.x - HC.x) * bt, ty = HC.y + (p.t.y - HC.y) * bt;
+          p.vx += (tx - p.x) * 0.02; p.vy += (ty - p.y) * 0.02; p.vx *= 0.85; p.vy *= 0.85;
         } else {
-          p.vy += (p.fall - p.vy) * 0.05; p.vx += (Math.sin(now / 1300 + p.ph) * 0.35 - p.vx) * 0.05;
-          p.vx *= 0.98;
+          p.vy += (p.fall - p.vy) * 0.05; p.vx += (Math.sin(now / 1300 + p.ph) * 0.35 - p.vx) * 0.05; p.vx *= 0.98;
           if (p.y > H + 6) { p.y = -6 - Math.random() * 40; p.x = Math.random() * W; }
           if (p.x < -6) p.x = W + 6; else if (p.x > W + 6) p.x = -6;
         }
@@ -1955,9 +2125,10 @@ return { stop: function () { running = false; }, hit: hitTest };
           if (d2 < 2500) { var d = Math.sqrt(d2) + 0.5, f = (50 - d) * 0.09; p.vx += dx / d * f; p.vy += dy / d * f; }
         }
         p.x += p.vx; p.y += p.vy;
-        var tw = p.t && mode === "form" ? 0.75 + 0.25 * Math.sin(now / 420 + p.ph * 3) : 0.85;
-        cx.globalAlpha = tw;
-        cx.drawImage(dot, p.x - p.s, p.y - p.s, p.s * 2, p.s * 2);
+        var a = p.t && mode === "form" ? p.a * (0.8 + 0.2 * Math.sin(now / 520 + p.ph * 3)) : 0.7;
+        cx.globalAlpha = a;
+        var sz = p.s * 2.6;
+        cx.drawImage(p.spr, p.x - sz, p.y - sz, sz * 2, sz * 2);
       }
       cx.globalAlpha = 1;
     }
